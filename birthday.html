@@ -928,9 +928,26 @@ body {
     });
     return target;
   }
+  function filterUnavailableMemoryPhotos() {
+    var allowed = {
+      "mahams-images/memory-03.jpeg": true,
+      "mahams-images/memory-07.jpeg": true,
+      "mahams-images/memory-08.jpeg": true,
+      "mahams-images/memory-11.jpeg": true,
+      "mahams-images/memory-12.jpeg": true,
+      "mahams-images/memory-14.jpeg": true
+    };
+    if (!Array.isArray(CFG.polaroids)) return;
+    CFG.polaroids = CFG.polaroids.filter(function (photo) {
+      if (!photo || typeof photo.src !== "string") return true;
+      var src = photo.src.replace(/^(?:\.\/|\/)+/, "");
+      if (!/^mahams-images\/memory-\d{2}\.jpeg$/i.test(src)) return true;
+      return !!allowed[src.toLowerCase()];
+    });
+  }
   function boot() {
     var started = false;
-    function start() { if (started) return; started = true; init(); }
+    function start() { if (started) return; started = true; filterUnavailableMemoryPhotos(); init(); }
     try {
       if (window.FB && FB.get) {
         var timer = setTimeout(start, 2000);
