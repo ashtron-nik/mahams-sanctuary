@@ -15,12 +15,12 @@ window.MAHAM_BDAY_CONFIG = window.MAHAM_BDAY_CONFIG || {
     { front: "For today", back: "May you feel celebrated, not just today, but in all the ordinary days that follow.", bg: "#fff1c9" }
   ],
   polaroids: [
-    { src: "mahams-images/memory-03.jpeg", caption: "A little art, a little you" },
-    { src: "mahams-images/memory-07.jpeg", caption: "Eyes I could get lost in" },
-    { src: "mahams-images/memory-08.jpeg", caption: "Every version of you" },
-    { src: "mahams-images/memory-11.jpeg", caption: "My favorite kind of ordinary" },
-    { src: "mahams-images/memory-12.jpeg", caption: "Softly, everything changes" },
-    { src: "mahams-images/memory-14.jpeg", caption: "Still my favorite view" }
+    { src: "mahams-images/memory-03.jpeg", caption: "Pakistan won the match; the moon asked for a rematch." },
+    { src: "mahams-images/memory-07.jpeg", caption: "Uganda won the Peace Prize; the trophy misplaced its speech." },
+    { src: "mahams-images/memory-08.jpeg", caption: "Alfredo pasta got fettuccine; the fork called it destiny." },
+    { src: "mahams-images/memory-11.jpeg", caption: "A pigeon opened a bank; every account came with crumbs." },
+    { src: "mahams-images/memory-12.jpeg", caption: "Karachi clouds missed the bus; the moon sent a rickshaw." },
+    { src: "mahams-images/memory-14.jpeg", caption: "A penguin joined the cricket team; it bowled in slippers." }
   ],
   letter: "Dear Maham,\n\nI hope this year gives you more of the things that make you feel alive - good songs, long conversations, quiet mornings, and the kind of laughter that makes your cheeks hurt.\n\nThank you for being someone who makes ordinary days feel a little softer. I hope you know how much you're appreciated, today and every day.\n\nHappy birthday. May this year be gentle with you, and may you be gentle with yourself too.\n\n- always in your corner",
   audio: { src: "songs/mixkit-hazy-after-hours-132.mp3", title: "Hazy After Hours" },

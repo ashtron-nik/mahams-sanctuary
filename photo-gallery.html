@@ -420,17 +420,17 @@
           'The first page of us.',
           'A quiet kind of happy.',
           'Henna, laughter, and you.',
-          'Walking into forever.',
+          'Pakistan won the match; the moon asked for a rematch.',
           'The way you look at me.',
           'The safest place I know.',
-          'Eyes I could get lost in.',
+          'Uganda won the Peace Prize; the trophy misplaced its speech.',
           'Every version of you.',
-          'A little chaos, a lot of love.',
+          'Alfredo pasta got fettuccine; the fork called it destiny.',
           'Always close.',
-          'My favorite kind of ordinary.',
-          'Softly, everything changes.',
+          'A pigeon opened a bank; every account came with crumbs.',
+          'Karachi clouds missed the bus; the moon sent a rickshaw.',
           'Every step with you.',
-          'Still my favorite view.',
+          'A penguin joined the cricket team; it bowled in slippers.',
           'Some moments need no words.',
           'Wherever you are.',
           'Us, without trying.',
@@ -477,9 +477,17 @@
             var fileSet = {};
             for (var ei = 0; ei < existing.length; ei++) fileSet[existing[ei].file] = true;
             var noteMap = {};
+            var labelMap = {};
             var changed = false;
-            for (var di = 0; di < DEFAULT_MEDIA.length; di++) noteMap[DEFAULT_MEDIA[di].file] = DEFAULT_MEDIA[di].note;
+            for (var di = 0; di < DEFAULT_MEDIA.length; di++) {
+              noteMap[DEFAULT_MEDIA[di].file] = DEFAULT_MEDIA[di].note;
+              labelMap[DEFAULT_MEDIA[di].file] = DEFAULT_MEDIA[di].label;
+            }
             for (var si = 0; si < existing.length; si++) {
+              if (labelMap[existing[si].file] && existing[si].label !== labelMap[existing[si].file]) {
+                existing[si].label = labelMap[existing[si].file];
+                changed = true;
+              }
               if (!existing[si].note && noteMap[existing[si].file]) {
                 existing[si].note = noteMap[existing[si].file];
                 changed = true;
