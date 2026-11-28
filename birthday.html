@@ -158,8 +158,8 @@ body {
 .maham-bday-wishface--back{transform:rotateY(180deg);font-family:var(--mb-hand);font-size:1.45rem;line-height:1.25;background:#fff;box-shadow:inset 0 0 0 3px var(--mb-bg)}
 
 /* ===================== [G] POLAROIDS ===================== */
-.maham-bday-polaroids{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;padding:10px}
-.maham-bday-polaroid{margin:0;width:190px;padding:10px 10px 14px;background:#fff;box-shadow:0 10px 24px -12px #45284d88;
+.maham-bday-polaroids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:20px;justify-items:center;max-width:840px;margin-inline:auto;padding:10px}
+.maham-bday-polaroid{margin:0;width:min(100%,185px);padding:10px 10px 14px;background:#fff;box-shadow:0 10px 24px -12px #45284d88;
   transform:rotate(var(--mb-rot));transition:transform .25s}
 .maham-bday-polaroid:hover,.maham-bday-polaroid:focus-within{transform:rotate(0) scale(1.06);z-index:2}
 .maham-bday-polaroid-btn{all:unset;display:block;cursor:zoom-in;width:100%}
@@ -742,6 +742,7 @@ body {
       var btn = el("button", "maham-bday-polaroid-btn"); btn.type = "button";
       var img = el("img", "maham-bday-polaroid-img");
       img.src = p.src || placeholderImg(i); img.alt = p.caption || "Memory photo"; img.loading = "lazy";
+      img.onerror = function () { this.onerror = null; this.src = placeholderImg(i); };
       btn.appendChild(img);
       var fc = el("figcaption", "maham-bday-polaroid-cap", p.caption);
       btn.addEventListener("click", function () {

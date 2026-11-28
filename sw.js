@@ -1,4 +1,4 @@
-var CACHE = 'ash-v61'; // ponytail: bump version when adding/renaming cached files
+var CACHE = 'ash-v62'; // ponytail: bump version when adding/renaming cached files
 var urlsToCache = [
   '/',
   '/index.html',
@@ -6,12 +6,14 @@ var urlsToCache = [
   '/birthday-defaults.js',
   '/birthday-tracker.js',
   '/visits.html',
-  '/mahams-images/memory-01.jpeg',
-  '/mahams-images/memory-02.jpeg',
   '/mahams-images/memory-03.jpeg',
-  '/mahams-images/memory-04.jpeg',
-  '/mahams-images/memory-05.jpeg',
-  '/mahams-images/memory-06.jpeg',
+  '/mahams-images/memory-07.jpeg',
+  '/mahams-images/memory-08.jpeg',
+  '/mahams-images/memory-10.jpeg',
+  '/mahams-images/memory-11.jpeg',
+  '/mahams-images/memory-12.jpeg',
+  '/mahams-images/memory-13.jpeg',
+  '/mahams-images/memory-14.jpeg',
   '/100-organs.html',
   '/love.html',
   '/sky-observatory.html',

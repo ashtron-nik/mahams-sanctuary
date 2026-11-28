@@ -441,9 +441,11 @@
           'You, exactly as you are.',
           'A little piece of us, moving.'
         ];
-        for (i = 1; i <= 18; i++) {
-          n = (i < 10 ? '0' : '') + i;
-          DEFAULT_MEDIA.push({ type: 'image', label: photoText[i - 1], note: '', file: 'mahams-images/memory-' + n + '.jpeg', fileType: 'image/jpeg' });
+        var photoNumbers = [3, 7, 8, 10, 11, 12, 13, 14];
+        for (i = 0; i < photoNumbers.length; i++) {
+          var photoNumber = photoNumbers[i];
+          n = (photoNumber < 10 ? '0' : '') + photoNumber;
+          DEFAULT_MEDIA.push({ type: 'image', label: photoText[photoNumber - 1], note: '', file: 'mahams-images/memory-' + n + '.jpeg', fileType: 'image/jpeg' });
         }
         for (i = 1; i <= 3; i++) {
           n = (i < 10 ? '0' : '') + i;
@@ -465,11 +467,18 @@
         try {
           FB.get('config', 'gallery').then(function (data) {
             var existing = (data && data.items && data.items.length) ? data.items : [];
+            var availableMemoryFiles = {};
+            for (var ai = 0; ai < DEFAULT_MEDIA.length; ai++) {
+              var defaultItem = DEFAULT_MEDIA[ai];
+              if (defaultItem.type === 'image' && /^mahams-images\/memory-\d{2}\.jpeg$/.test(defaultItem.file)) {
+                availableMemoryFiles[defaultItem.file] = true;
+              }
+            }
             var fileSet = {};
             for (var ei = 0; ei < existing.length; ei++) fileSet[existing[ei].file] = true;
             var noteMap = {};
-            for (var di = 0; di < DEFAULT_MEDIA.length; di++) noteMap[DEFAULT_MEDIA[di].file] = DEFAULT_MEDIA[di].note;
             var changed = false;
+            for (var di = 0; di < DEFAULT_MEDIA.length; di++) noteMap[DEFAULT_MEDIA[di].file] = DEFAULT_MEDIA[di].note;
             for (var si = 0; si < existing.length; si++) {
               if (!existing[si].note && noteMap[existing[si].file]) {
                 existing[si].note = noteMap[existing[si].file];
@@ -482,8 +491,10 @@
                 changed = true;
               }
             }
-            MEDIA = existing;
-            if (changed) { FB.put('config', { id: 'gallery', items: MEDIA }); }
+            MEDIA = existing.filter(function (item) {
+              return !(item && /^mahams-images\/memory-\d{2}\.jpeg$/i.test(item.file || '') && !availableMemoryFiles[item.file]);
+            });
+            if (changed) { FB.put('config', { id: 'gallery', items: existing }); }
             render();
           }).catch(function () {
             MEDIA = DEFAULT_MEDIA.slice();
