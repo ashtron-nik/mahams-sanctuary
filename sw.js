@@ -1,4 +1,4 @@
-var CACHE = 'ash-v63'; // ponytail: bump version when adding/renaming cached files
+var CACHE = 'ash-v64'; // ponytail: bump version when adding/renaming cached files
 var urlsToCache = [
   '/',
   '/index.html',
